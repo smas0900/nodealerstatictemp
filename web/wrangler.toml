@@ -1,0 +1,10 @@
+# Use this file ONLY if your Git repo root IS this web folder (all HTML files at top level).
+# If your repo has a web/ subfolder, use ../wrangler.toml at the repository root instead.
+
+name = "nodealerstatic"
+compatibility_date = "2026-05-19"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "."
+not_found_handling = "404-page"

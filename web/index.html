@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coming soon — nodealer.pk</title>
+    <meta
+      name="description"
+      content="Nodealer — live site views, receipts, and honest construction progress. Website coming soon."
+    />
+    <style>
+      :root {
+        --green-dark: #1b4d3e;
+        --green-mid: #2d7a5f;
+        --green-light: #3d9a75;
+        --ink: #1a1a2e;
+        --muted: #6b7280;
+        --surface: #f5f7fa;
+        --white: #ffffff;
+        --tint: #eef6f2;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: var(--ink);
+        background: var(--surface);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* —— Top bar —— */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px clamp(20px, 5vw, 48px);
+        background: rgba(27, 77, 62, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .topbar-logo img {
+        display: block;
+        height: 36px;
+        width: auto;
+        max-width: 140px;
+      }
+
+      .topbar-logo .brand-text {
+        display: none;
+        color: var(--white);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .topbar-badge {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--white);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* —— Hero (full viewport) —— */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 100px clamp(20px, 5vw, 48px) 80px;
+        overflow: hidden;
+        background: linear-gradient(165deg, var(--green-dark) 0%, var(--green-mid) 45%, #256b52 100%);
+        color: var(--white);
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          100% 100%,
+          48px 48px,
+          48px 48px;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+      }
+
+      .hero-logo {
+        margin-bottom: 32px;
+      }
+
+      .hero-logo img {
+        display: block;
+        margin: 0 auto;
+        width: min(160px, 40vw);
+        height: auto;
+      }
+
+      .hero-logo .brand-text {
+        display: none;
+        font-size: clamp(28px, 6vw, 40px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-eyebrow {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5.5vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin-bottom: 20px;
+      }
+
+      .hero-tagline {
+        font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+        line-height: 1.6;
+        opacity: 0.92;
+        max-width: 560px;
+        margin: 0 auto 36px;
+        font-weight: 400;
+      }
+
+      .hero-cta-note {
+        font-size: 15px;
+        opacity: 0.85;
+        padding: 16px 24px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.15);
+        display: inline-block;
+        max-width: 480px;
+        line-height: 1.5;
+      }
+
+      .hero-cta-note strong {
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        opacity: 0.6;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      /* —— Features (full width) —— */
+      .features {
+        padding: clamp(64px, 10vw, 96px) clamp(20px, 5vw, 48px);
+        background: var(--white);
+      }
+
+      .section-label {
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green-mid);
+        margin-bottom: 12px;
+      }
+
+      .features h2 {
+        text-align: center;
+        font-size: clamp(1.5rem, 3.5vw, 2rem);
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 48px;
+        letter-spacing: -0.02em;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .feature-card {
+        padding: 32px 28px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid #e5e7eb;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(27, 77, 62, 0.12);
+      }
+
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .feature-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .feature-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .feature-card p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* —— Trust strip —— */
+      .trust {
+        padding: clamp(48px, 8vw, 72px) clamp(20px, 5vw, 48px);
+        background: var(--tint);
+        text-align: center;
+      }
+
+      .trust blockquote {
+        max-width: 640px;
+        margin: 0 auto;
+        font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--green-dark);
+        font-style: normal;
+      }
+
+      .trust cite {
+        display: block;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        font-style: normal;
+      }
+
+      /* —— App band —— */
+      .app-band {
+        padding: clamp(48px, 8vw, 64px) clamp(20px, 5vw, 48px);
+        background: linear-gradient(180deg, var(--green-dark) 0%, var(--green-mid) 100%);
+        color: var(--white);
+        text-align: center;
+      }
+
+      .app-band h2 {
+        font-size: clamp(1.35rem, 3vw, 1.75rem);
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .app-band p {
+        font-size: 16px;
+        opacity: 0.9;
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* —— Footer —— */
+      .site-footer {
+        padding: 32px clamp(20px, 5vw, 48px);
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .site-footer .brand {
+        color: var(--white);
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      .site-footer .tagline {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-logo">
+        <img
+          src="https://staticmailbrand.nodealer.pk/"
+          alt="nodealer.pk"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+        />
+        <span class="brand-text">nodealer.pk</span>
+      </div>
+      <span class="topbar-badge">Coming soon</span>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-logo">
+          <img
+            src="https://staticmailbrand.nodealer.pk/"
+            alt=""
+            width="160"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <span class="brand-text">nodealer.pk</span>
+        </div>
+        <p class="hero-eyebrow">Website launching soon</p>
+        <h1 id="hero-heading">Construction progress you can trust</h1>
+        <p class="hero-tagline">
+          Live site views, receipts, and honest daily updates — built for homeowners and builders who want clarity, not
+          guesswork.
+        </p>
+        <p class="hero-cta-note">
+          Already invited to a project? Open the <strong>Nodealer</strong> app on your phone to sign in and follow your
+          build.
+        </p>
+      </div>
+      <span class="scroll-hint" aria-hidden="true">Scroll</span>
+    </section>
+
+    <section class="features" aria-labelledby="features-heading">
+      <p class="section-label">What we’re building</p>
+      <h2 id="features-heading">Everything your project needs, in one place</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+          </div>
+          <h3>Live site views</h3>
+          <p>See real progress on site with photos and updates you can review anytime, from anywhere.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" /></svg>
+          </div>
+          <h3>Receipts &amp; expenses</h3>
+          <p>Track spending with receipts attached — transparent records for peace of mind on every rupee.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+          </div>
+          <h3>Daily progress</h3>
+          <p>Structured daily logs and milestones so you always know what happened on site today.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          </div>
+          <h3>Team &amp; contacts</h3>
+          <p>Keep contractors, clients, and key contacts organised per project — no scattered WhatsApp threads.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 22l10-10M12 12l10-10M12 2v10h10" /></svg>
+          </div>
+          <h3>Plans &amp; drawings</h3>
+          <p>Access project plans when you need them, linked to the same workspace as your progress.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          </div>
+          <h3>Secure &amp; private</h3>
+          <p>Your project data stays yours. Classified with no dealers — built for serious construction tracking.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust">
+      <blockquote>
+        “Live site views, receipts, and honest progress you can trust.”
+        <cite>— nodealer.pk</cite>
+      </blockquote>
+    </section>
+
+    <section class="app-band">
+      <h2>Available now on mobile</h2>
+      <p>
+        The full web experience is coming soon. If you have an invite or account, use the Nodealer app today to manage
+        your project.
+      </p>
+    </section>
+
+    <footer class="site-footer">
+      <p class="brand">nodealer.pk</p>
+      <p class="tagline">Classified with no dealers.</p>
+      <p style="margin-top: 16px; font-size: 12px; opacity: 0.6">&copy; Nodealer. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

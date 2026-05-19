@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reset password — Nodealer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 12px;
+        background: #f5f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        color: #1a1a2e;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+      }
+      .hero {
+        background: linear-gradient(180deg, #1b4d3e 0%, #2d7a5f 100%);
+        padding: 28px 32px;
+        text-align: center;
+      }
+      .hero img {
+        display: block;
+        margin: 0 auto;
+        max-width: 120px;
+        border: 0;
+      }
+      .hero .brand-fallback {
+        display: none;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .body {
+        padding: 32px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #1a1a2e;
+      }
+      .muted {
+        font-size: 13px;
+        color: #6b7280;
+      }
+      .cta {
+        display: inline-block;
+        margin: 8px 0 0;
+        padding: 14px 28px;
+        border-radius: 10px;
+        background: #1b4d3e;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .footer {
+        padding: 20px 32px;
+        background: #f5f7fa;
+        border-top: 1px solid #e5e7eb;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #6b7280;
+      }
+      .footer a {
+        color: #1b4d3e;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="display: none; max-height: 0; overflow: hidden" aria-hidden="true">
+      Opening Nodealer to reset your password
+    </div>
+    <div class="wrap">
+      <div class="hero">
+        <img
+          src="https://staticmailbrand.nodealer.pk/"
+          alt="nodealer.pk"
+          width="120"
+          onerror="this.style.display='none';document.querySelector('.brand-fallback').style.display='block';"
+        />
+        <div class="brand-fallback">nodealer.pk</div>
+      </div>
+      <div class="body">
+        <h1>Set password in the app</h1>
+        <p id="status">Opening Nodealer…</p>
+        <p class="muted" id="hint">
+          If the app does not open automatically, tap the button below. Install the Nodealer app on this device first.
+        </p>
+        <a id="open-app" class="cta" href="#">Open app</a>
+      </div>
+      <div class="footer">
+        Live site views, receipts, and honest progress you can trust.<br />
+        Classified with no dealers.<br />
+        <a href="https://nodealer.pk">nodealer.pk</a>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var APP_SCHEME = 'nodealerpk://reset-password';
+        var hash = window.location.hash || '';
+        var search = window.location.search || '';
+        var suffix = hash || search;
+
+        function buildAppUrl() {
+          return APP_SCHEME + suffix;
+        }
+
+        var appUrl = buildAppUrl();
+        var openBtn = document.getElementById('open-app');
+        openBtn.href = appUrl;
+
+        var hasTokens =
+          /access_token=/.test(hash + search) ||
+          /refresh_token=/.test(hash + search) ||
+          /type=recovery/.test(hash + search);
+
+        if (!hasTokens) {
+          document.getElementById('status').textContent =
+            'This reset link is missing required information.';
+          document.getElementById('hint').textContent =
+            'Request a new password reset from the Nodealer app, then open the new link on this device.';
+          openBtn.style.display = 'none';
+          return;
+        }
+
+        window.location.replace(appUrl);
+
+        setTimeout(function () {
+          document.getElementById('status').textContent =
+            'Continue in the Nodealer app to choose a new password.';
+        }, 1200);
+      })();
+    </script>
+  </body>
+</html>

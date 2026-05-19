@@ -1,0 +1,10 @@
+{
+  "name": "nodealerstatic",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.16.0"
+  }
+}
